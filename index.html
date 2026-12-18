@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11111b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="FaceLab AI">
+  <meta name="description" content="Privé AI-studio voor toestemming-gebaseerde creatieve fotobewerking.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <title>FaceLab AI</title>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">✳</div>
+        <div><strong>FaceLab AI</strong><small>PRIVATE CREATIVE STUDIO</small></div>
+      </div>
+      <button class="icon-btn" id="settingsOpen" aria-label="Instellingen">⚙</button>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">JOUW PERSOONLIJKE AI-STUDIO</div>
+      <h1>Create something<br><span>unreal.</span></h1>
+      <p>Maak creatieve AI-bewerkingen met toestemming van alle afgebeelde volwassenen.</p>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orb orb-a"></div><div class="orb orb-b"></div>
+        <div class="face-icon">◉</div><div class="spark s1">✦</div><div class="spark s2">✧</div>
+        <div class="art-caption">AI CREATIVE LAB <b>01</b></div>
+      </div>
+    </section>
+
+    <section class="section-head">
+      <div><div class="eyebrow">WORKSPACE</div><h2>Nieuwe creatie</h2></div>
+      <span class="pill">BETA</span>
+    </section>
+
+    <section class="upload-grid">
+      <label class="upload-card" for="sourceFile">
+        <input id="sourceFile" type="file" accept="image/jpeg,image/png,image/webp">
+        <span class="upload-icon">＋</span><strong>Gezichtsfoto</strong>
+        <small>Volwassene met toestemming</small>
+        <img id="sourcePreview" alt="Voorbeeld gezichtsfoto" hidden>
+        <span class="choose">Kies foto</span>
+      </label>
+      <label class="upload-card" for="targetFile">
+        <input id="targetFile" type="file" accept="image/jpeg,image/png,image/webp">
+        <span class="upload-icon">＋</span><strong>Doelfoto</strong>
+        <small>De foto die je wilt bewerken</small>
+        <img id="targetPreview" alt="Voorbeeld doelfoto" hidden>
+        <span class="choose">Kies foto</span>
+      </label>
+    </section>
+
+    <section class="notice">
+      <div class="notice-icon">✓</div>
+      <div><strong>Verantwoord creëren</strong><p>Gebruik alleen foto's van volwassenen die uitdrukkelijk toestemming hebben gegeven. Geen misleiding of impersonatie.</p></div>
+    </section>
+
+    <section class="checks">
+      <label><input id="consent" type="checkbox"><span>Ik heb toestemming van alle betrokken personen.</span></label>
+      <label><input id="adult" type="checkbox"><span>Ik bevestig dat alle afgebeelde personen 18 jaar of ouder zijn.</span></label>
+    </section>
+
+    <button class="primary" id="generate" disabled><span>✦</span> Genereer AI-foto</button>
+    <p class="status" id="status" role="status">Kies twee foto's om te beginnen.</p>
+
+    <section class="result" id="result" hidden>
+      <div class="section-head"><div><div class="eyebrow">JOUW CREATIE</div><h2>Resultaat</h2></div><span class="pill ai">AI-GENERATED</span></div>
+      <img id="resultImage" alt="AI-gegenereerd resultaat">
+      <a id="saveResult" class="secondary" download="facelab-ai-result.jpg">↓ Bewaar afbeelding</a>
+      <p class="disclaimer">Deze afbeelding is AI-bewerkt en mag niet als authentieke foto worden voorgesteld.</p>
+    </section>
+
+    <footer><span>FACE LAB AI</span><span>PRIVATE BY DESIGN · AI LABELLED</span></footer>
+  </main>
+
+  <dialog id="settings">
+    <form method="dialog" class="dialog-head"><h2>Instellingen</h2><button class="icon-btn">✕</button></form>
+    <label class="field">Backend-URL<input id="apiUrl" type="url" placeholder="https://jouw-domein.example"></label>
+    <label class="field">Privé API-token<input id="apiToken" type="password" placeholder="Plak je server-token"></label>
+    <p class="hint">Bewaar deze gegevens alleen op je eigen toestel. De AI-provider-sleutel hoort uitsluitend op de server.</p>
+    <button class="primary" id="saveSettings" type="button">Bewaar instellingen</button>
+    <button class="secondary" id="passkeyInfo" type="button">Face ID / passkey instellen</button>
+    <p class="hint" id="settingsStatus">Face ID vereist server-side WebAuthn-verificatie. Een gewone JavaScript-knop is geen echte beveiliging.</p>
+  </dialog>
+  <script src="/app.js"></script>
+</body>
+</html>
